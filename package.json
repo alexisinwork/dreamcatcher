@@ -1,0 +1,22 @@
+{
+  "name": "dreamcatcher",
+  "version": "1.0.0",
+  "description": "DreamCatcher — record dreams and get AI interpretations. Vanilla JS front end, Express API, SQLite storage. The API key never leaves the server.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "openai": "^6.15.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  },
+  "private": true,
+  "allowScripts": {
+    "sqlite3@5.1.7": true
+  }
+}

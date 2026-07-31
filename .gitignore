@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Secrets — never commit real keys. Copy .env.example to .env instead.
+.env
+.env.local
+.env.*.local
+
+# Local database — this is personal dream data, not source.
+dreams.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Logs & OS cruft
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
