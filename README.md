@@ -41,7 +41,7 @@ All config lives in `.env` — see `.env.example` for the annotated version.
 | `DATABASE_PATH` | Optional. Defaults to `./dreams.db`. |
 
 The server exits at boot if `AI_URL`, `AI_KEY`, or `AI_MODEL` is missing, rather
-than failing on the first user request.
+than failing on the first user request. Added staging env.
 
 ## Layout
 
