@@ -1,3 +1,8 @@
+// Must be the first import: ESM evaluates imports before this module's body,
+// so .env has to be loaded before any module that reads process.env at import
+// time (utils/ai-openai.js builds its client there).
+import 'dotenv/config';
+
 import express from 'express';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';

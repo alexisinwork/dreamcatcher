@@ -10,7 +10,7 @@ export async function initDatabase() {
         dream_text TEXT NOT NULL,
         interpretation TEXT,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-      )AC
+      )
     `);
     console.log('Database initialized');
   } catch (error) {
