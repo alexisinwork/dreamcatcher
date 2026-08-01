@@ -15,10 +15,22 @@ export async function getDreamInterpretation(dreamText) {
 
   const model = process.env.AI_MODEL || 'gpt-4o-mini';
 
+  // Reasoning models spend this budget on hidden reasoning before writing any
+  // prose, so a tight ceiling comes back empty. See .env.example.
+  const maxTokens = Number(process.env.AI_MAX_TOKENS) || 2000;
+
+  // Reasoning models only — gpt-4o-mini and similar reject the parameter, so
+  // send it only when it has been configured.
+  const effort = process.env.AI_REASONING_EFFORT;
+
+  let message;
   try {
-    const message = await openai.chat.completions.create({
+    message = await openai.chat.completions.create({
       model,
-      max_tokens: 512,
+      // Not `max_tokens`: gpt-5 and the o-series reject it with a 400
+      // (unsupported_parameter). max_completion_tokens works for both families.
+      max_completion_tokens: maxTokens,
+      ...(effort ? { reasoning_effort: effort } : {}),
       messages: [
         {
           role: 'system',
@@ -30,9 +42,18 @@ export async function getDreamInterpretation(dreamText) {
         }
       ]
     });
-    return message.choices[0].message.content.trim();
   } catch (error) {
     console.error('OpenAI API error:', error);
     throw new Error(`API error: ${error.message}`);
   }
+
+  const content = message.choices[0]?.message?.content?.trim();
+  if (!content) {
+    // Almost always means the budget was spent on reasoning before any visible
+    // text was produced. Raise AI_MAX_TOKENS.
+    throw new Error(
+      `Model returned no text (finish_reason: ${message.choices[0]?.finish_reason ?? 'unknown'})`,
+    );
+  }
+  return content;
 }
